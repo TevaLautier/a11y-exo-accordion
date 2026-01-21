@@ -1,0 +1,14 @@
+<h3>
+  <button
+    (click)="toggle()"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-controls]="id()"
+    [attr.aria-disabled]="disabled()"
+  >
+    {{titre()}}
+  </button>
+</h3>
+
+<div [id]="id()" role="region" [hidden]="!isOpen()">
+  <ng-content/>
+</div>
