@@ -1,4 +1,4 @@
-h3 {
+[role="heading"] {
   display: flex;
   button {
     cursor: pointer;
@@ -12,7 +12,7 @@ h3 {
       background-color: #eee;
     }
     &[aria-expanded='true'] {
-      background-color: #aaf;
+      background-color: #33f;
     }
   }
 }
