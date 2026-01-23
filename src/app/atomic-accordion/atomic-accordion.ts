@@ -1,4 +1,4 @@
-import { Component, signal, input } from '@angular/core';
+import { Component, signal, input, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,12 +8,18 @@ import { CommonModule } from '@angular/common';
   styleUrl: './atomic-accordion.scss',
 })
 export class AtomicAccordion {
-  titre = input.required();
-  id = input('acc-1');
-  disabled = input(true);
-  isOpen = signal(false);
+  @Input()
+  titre ='';
+  @Input()
+  id = 'acc-1';
+  @Input()
+  disabled = false;
+  @Input()
+  isOpen = false;
 
   toggle() {
-    if (!this.disabled()) this.isOpen.update((c) => !c);
+    if (!this.disabled) {
+      this.isOpen= !this.isOpen;
+    }
   }
 }
